@@ -1,0 +1,159 @@
+{
+ "actions": [],
+ "creation": "2026-06-21 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "enabled",
+  "base_url",
+  "subscription_key",
+  "include_absent",
+  "section_mapping",
+  "normalize_match",
+  "employee_status_filter",
+  "project_source_field",
+  "column_break_map",
+  "skip_unmatched_employees",
+  "section_state",
+  "last_sync_date",
+  "last_uid",
+  "column_break_state",
+  "last_parent",
+  "last_run",
+  "last_status"
+ ],
+ "fields": [
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled"
+  },
+  {
+   "default": "https://api.truein.com",
+   "fieldname": "base_url",
+   "fieldtype": "Data",
+   "label": "Truein Base URL",
+   "reqd": 1
+  },
+  {
+   "fieldname": "subscription_key",
+   "fieldtype": "Password",
+   "label": "Subscription Key",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "description": "Send include_absent=1 to Truein. Absent staff have no punches, so no child row is created either way; leave 0 unless you need them in logs.",
+   "fieldname": "include_absent",
+   "fieldtype": "Check",
+   "label": "Include Absent"
+  },
+  {
+   "fieldname": "section_mapping",
+   "fieldtype": "Section Break",
+   "label": "Mapping Options"
+  },
+  {
+   "default": "1",
+   "description": "Also match emp_id to Employee ID after stripping spaces/dashes (e.g. JH-01 = JH01).",
+   "fieldname": "normalize_match",
+   "fieldtype": "Check",
+   "label": "Normalize Employee Match"
+  },
+  {
+   "default": "Active",
+   "description": "Comma-separated Employee statuses to sync. Empty = any status.",
+   "fieldname": "employee_status_filter",
+   "fieldtype": "Data",
+   "label": "Employee Status Filter"
+  },
+  {
+   "default": "jobCode",
+   "description": "Which Truein inOuts field identifies the Project for a row. One row is created per (employee, project) per day.",
+   "fieldname": "project_source_field",
+   "fieldtype": "Select",
+   "label": "Project Source Field",
+   "options": "jobCode\ncostCenter\nattendanceSite\nattendanceSiteCode"
+  },
+  {
+   "fieldname": "column_break_map",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "description": "If a Truein emp_id has no matching Employee, skip it (logged). If unchecked, the run errors out on the first miss.",
+   "fieldname": "skip_unmatched_employees",
+   "fieldtype": "Check",
+   "label": "Skip Unmatched Employees"
+  },
+  {
+   "fieldname": "section_state",
+   "fieldtype": "Section Break",
+   "label": "Sync State (read-only)"
+  },
+  {
+   "description": "Date the cursor below belongs to. When the day rolls over, the cursor resets to 0.",
+   "fieldname": "last_sync_date",
+   "fieldtype": "Date",
+   "label": "Last Sync Date",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "description": "The last code (lastUid) returned by Truein, sent on the next call.",
+   "fieldname": "last_uid",
+   "fieldtype": "Data",
+   "label": "Last UID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_state",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_parent",
+   "fieldtype": "Link",
+   "label": "Last Parent (today's doc)",
+   "options": "Employee Attendance",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_run",
+   "fieldtype": "Datetime",
+   "label": "Last Run",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_status",
+   "fieldtype": "Small Text",
+   "label": "Last Run Status",
+   "read_only": 1
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-06-21 00:00:00.000000",
+ "module": "Truein Sync",
+ "name": "Truein Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "HR Manager",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}
